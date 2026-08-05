@@ -1,26 +1,280 @@
 @import "tailwindcss";
 
+/* ─── Vistraa Brand Theme (Tailwind v4) ────────────────────────────────────── */
+/* Google Fonts loaded via next/font/google in layout.tsx */
+@theme {
+  /* Palette */
+  --color-cream: #FAF7F4;
+  --color-blush: #F2DDD5;
+  --color-nude: #E8CFC0;
+  --color-taupe: #725F55;
+  --color-rose: #9E5E52;
+  --color-plum: #5C3D47;
+  --color-charcoal: #2E2424;
+  --color-white: #FFFFFF;
+
+  /* Typography — values set by next/font/google CSS variables on <html> */
+  --font-display: var(--font-cormorant);
+  --font-body: var(--font-dm-sans);
+
+  /* Spacing / sizing extras */
+  --radius-card: 0.75rem;
+  --radius-btn: 0.375rem;
+}
+
+/* ─── Base Reset / Defaults ─────────────────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #FAF7F4;
+  --foreground: #2E2424;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body, 'DM Sans', system-ui, sans-serif);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* ─── Typography helpers ────────────────────────────────────────────────────── */
+.font-display {
+  font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
+}
+
+.font-body {
+  font-family: var(--font-body, 'DM Sans', system-ui, sans-serif);
+}
+
+/* Brand headings */
+h1,
+h2,
+h3,
+.heading {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: -0.01em;
+}
+
+/* ─── Micro-interactions ────────────────────────────────────────────────────── */
+.transition-img {
+  transition: opacity 0.4s ease;
+}
+
+/* Product card hover image swap */
+.product-card-img-primary {
+  opacity: 1;
+  transition: opacity 0.4s ease;
+}
+
+.product-card-img-hover {
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.4s ease;
+}
+
+.group:hover .product-card-img-primary {
+  opacity: 0;
+}
+
+.group:hover .product-card-img-hover {
+  opacity: 1;
+}
+
+/* ─── Cart Drawer ───────────────────────────────────────────────────────────── */
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(46, 36, 36, 0.35);
+  backdrop-filter: blur(2px);
+  z-index: 50;
+  animation: fadeIn 0.25s ease;
+}
+
+.drawer-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: min(420px, 100vw);
+  background: var(--color-cream);
+  z-index: 51;
+  box-shadow: -4px 0 30px rgba(46, 36, 36, 0.12);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(0);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.drawer-panel.closed {
+  transform: translateX(100%);
+}
+
+/* ─── Animations ────────────────────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.5s ease forwards;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* ─── Phase 3 animations ────────────────────────────────────────────────────── */
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Stagger children — usage: data-reveal-delay="100" etc */
+.reveal-stagger>.reveal:nth-child(1) {
+  transition-delay: 0ms;
+}
+
+.reveal-stagger>.reveal:nth-child(2) {
+  transition-delay: 100ms;
+}
+
+.reveal-stagger>.reveal:nth-child(3) {
+  transition-delay: 200ms;
+}
+
+.reveal-stagger>.reveal:nth-child(4) {
+  transition-delay: 300ms;
+}
+
+.reveal-stagger>.reveal:nth-child(5) {
+  transition-delay: 400ms;
+}
+
+.reveal-stagger>.reveal:nth-child(6) {
+  transition-delay: 500ms;
+}
+
+/* PDP image zoom container */
+.img-zoom-container {
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.img-zoom-container img {
+  transition: transform 0.4s cubic-bezier(0.2, 0, 0.2, 1);
+  will-change: transform;
+}
+
+.img-zoom-container:hover img {
+  transform: scale(1.5);
+  transform-origin: var(--zoom-x, 50%) var(--zoom-y, 50%);
+}
+
+/* ─── Scroll reveal (JS-toggled) ───────────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── Focus / a11y ──────────────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid #B07A6E;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ─── Hide scrollbar (cart drawer) ─────────────────────────────────────────── */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
